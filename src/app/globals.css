@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Dark is the default; light is opt-in via data-theme="light" on <html> */
+:root {
+  --bg: #0c0c0d;
+  --surface: #151516;
+  --surface-2: #1c1c1e;
+  --border: rgba(255, 255, 255, 0.09);
+  --fg: #f4f1ee;
+  --muted: #a39e98;
+  --accent: #ff6a1a;
+  --accent-soft: rgba(255, 106, 26, 0.14);
+  --orb-from: #ff7a2b;
+  --orb-to: #7a2a05;
+}
+
+:root[data-theme="light"] {
+  --bg: #faf7f4;
+  --surface: #ffffff;
+  --surface-2: #f1ece7;
+  --border: rgba(20, 15, 10, 0.12);
+  --fg: #1a1512;
+  --muted: #6b635b;
+  --accent: #e8540a;
+  --accent-soft: rgba(232, 84, 10, 0.1);
+  --orb-from: #ff9a5c;
+  --orb-to: #ffd2b0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-manrope);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Glowing orb used as a section backdrop */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, var(--orb-from), var(--orb-to) 70%);
+  filter: blur(0.5px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -8px var(--accent);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  padding: 0.7rem 1.4rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
